@@ -38,7 +38,7 @@ class GuzzleWebHookTest extends TestCase
         $this->discord = new GuzzleWebHook($httpClient, 'http://example.com');
     }
 
-    /** @test */
+    #[Test]
     public function forms_json_request_when_no_file()
     {
         $this->discord->send(Message::make()->content('No files attached'));
@@ -54,7 +54,7 @@ class GuzzleWebHookTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function forms_multipart_request_when_file_present()
     {
         $this->discord->send(Message::make()->content('File attached')->file('test', 'test.txt'));
